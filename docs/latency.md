@@ -67,3 +67,82 @@ llama.cpp 9B      | ████                         44
 uv run mlx_lm.convert --hf-path Qwen/Qwen3.5-0.8B -q --q-bits 8 \
   --mlx-path <output folder>
 ```
+
+---
+
+# Should `lma` switch to MLX? (9B test)
+
+Tested on 2026-12-13, same Mac.
+
+## Short answer
+
+MLX is faster: about 15-20% quicker at writing, and about 40% quicker at
+reading long prompts. With one setting changed it uses about the same
+memory as `lma`. But the MLX server cannot do two things `lma` does today:
+**look at pictures**, and offer the **built-in chat web page with tools**
+(context7 and exa). If you use either one, stay on llama.cpp.
+
+## What was compared
+
+- **llama.cpp**: the running `lma` server (Qwen3.5-9B, 4-bit Q4_K_M file,
+  5.7 GB), port 8080.
+- **MLX**: `mlx_lm.server` with `mlx-community/Qwen3.5-9B-4bit` (5.6 GB),
+  port 8081.
+- Both were asked over the local network the same way, one server at a
+  time. Thinking off, temperature 0. Each long prompt was made a little
+  different each time so neither server could reuse old work.
+- Script: `scripts/bench_servers.py`.
+
+## Results
+
+| Test | llama.cpp (`lma`) | MLX | Winner |
+|---|---|---|---|
+| Wait before first word, short question | 0.21 s | 0.10 s | MLX |
+| Writing speed, short question | 45 tokens/sec | 53 tokens/sec | MLX, +18% |
+| Reading speed, 1,700-token prompt | 1,000 tokens/sec | 1,450 tokens/sec | MLX, +45% |
+| Reading speed, 6,800-token prompt | 985 tokens/sec | 1,405 tokens/sec | MLX, +43% |
+| Reading speed, 20,000-token prompt | 890 tokens/sec | 1,270 tokens/sec | MLX, +43% |
+| Wait before first word, 20,000-token prompt | 22.8 s | 15.9 s | MLX |
+| Writing speed after a 20,000-token prompt | 41 tokens/sec | 47 tokens/sec | MLX |
+| Same long prompt asked again (reuse) | 0.05 s | 0.06 s | Tie |
+| Memory | 6.8 GB, fixed (includes the 0.9 GB picture add-on and room for 32k tokens, set aside up front) | 5.3 GB idle, 6.2 GB after the test, grows with longer chats* | About even |
+
+\* Only with `--prompt-cache-size 1 --prompt-cache-bytes 2000000000`.
+With default settings MLX grew to **12 GB**, most likely from keeping
+old chats in memory. That is too much next to training on a 24 GB Mac.
+
+```
+Wait before the first word, 20,000-token prompt (shorter = better)
+llama.cpp | ███████████████████████  22.8 s
+MLX       | ████████████████         15.9 s
+```
+
+## What MLX cannot do that `lma` does
+
+| `lma` feature | MLX | Checked how |
+|---|---|---|
+| Looking at pictures (`--mmproj`) | Not with `mlx_lm.server` 0.32.2. The picture part is in the download, but this version only handles pictures for one other model family. The separate `mlx-vlm` tool may work; not tested. | Sent a picture to both servers. MLX replied "Only 'text' content type is supported." |
+| Chat web page in the browser (`--ui-agent`) | No. Only the API, no page. | Opened `/` on the MLX server: not found |
+| Tools in the web page (context7, exa via `--mcp-servers-config`) | No. | No such option in `mlx_lm.server --help` |
+| Faster "guess-ahead" MTP models | No. MLX throws away those extra parts when loading. | Read the `mlx_lm` source |
+
+## Caveats
+
+- MLX's plain 4-bit packing is slightly cruder than llama.cpp's Q4_K_M,
+  so answers may be a touch worse. Answer quality was not tested.
+- `lma` was idle but loaded while MLX was tested.
+- The MLX server warns it is "not recommended for production". Fine for
+  one person on one Mac.
+
+## Recommendation
+
+- Use pictures or the web page with tools? **Keep `lma` as it is.**
+- Only call the model from code or other apps over the API? **MLX is
+  faster**, and fits well with the training in this project (trained
+  adapters load directly with `--adapter-path`). Start it like this:
+
+```
+uv run mlx_lm.server --model mlx-community/Qwen3.5-9B-4bit --port 8081 \
+  --chat-template-args '{"enable_thinking":false}' \
+  --prompt-cache-size 1 --prompt-cache-bytes 2000000000
+```
