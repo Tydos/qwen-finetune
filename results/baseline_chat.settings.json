@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-14",
+  "model": "Qwen/Qwen3.5-0.8B",
+  "model_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+  "adapter_path": null,
+  "prompts_file": "results/baseline_prompts.jsonl",
+  "prompts_file_fingerprint": "550606871104ad90",
+  "max_tokens": 400,
+  "thinking": "off (enable_thinking=False)",
+  "sampling": "greedy (temperature 0, no top-p, top-k or min-p)",
+  "system_prompt_added": "none (only the dataset's own system messages)",
+  "chat_template": "the model's own",
+  "versions": {
+    "python": "3.13.18",
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.27.1"
+  },
+  "machine": "Apple M5 Pro, macOS 27.2.1",
+  "note": "Written right after the baseline run, with the same code and settings that run used."
+}

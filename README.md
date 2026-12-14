@@ -3,10 +3,13 @@
 Small, simple training tests on the Qwen3.5 models, on an Apple Silicon Mac,
 using Apple's MLX tools (`mlx-lm`).
 
-For the hardware details and the full plan, see
-[docs/hardware-and-plan.md](docs/hardware-and-plan.md).
-For a speed comparison of llama.cpp and MLX, see
-[docs/latency.md](docs/latency.md).
+| Doc | What it covers |
+|---|---|
+| [hardware-and-plan.md](docs/hardware-and-plan.md) | The Mac and the step-by-step plan |
+| [latency.md](docs/latency.md) | Speed: llama.cpp vs MLX |
+| [dataset.md](docs/dataset.md) | Training data (No Robots) and how to train on it |
+| [base-vs-chat.md](docs/base-vs-chat.md) | Raw Base model vs Chat model |
+| [baseline.md](docs/baseline.md) | Chat model answers before training, next to human answers |
 
 ## What you need
 
@@ -61,10 +64,10 @@ uv run mlx_lm.chat --model Qwen/Qwen3.5-0.8B
 
 ## Coming next
 
-- Example chats in `data/` to train on
+- Make a small training slice from No Robots (start with "Summarize")
 - LoRA training (trains a small add-on file)
 - Full fine-tuning (changes every weight)
-- A script that compares answers before and after training
+- Compare with the baseline (`scripts/run_prompts.py`)
 
 ## Notes
 
