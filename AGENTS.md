@@ -33,6 +33,7 @@ site/                Website built from docs/ and results/ (not in git)
 | `run_prompts.py` | Run a model (optionally with an adapter) on a prompt file; save answers and settings |
 | `baseline_report.py` | Word counts and summary table for baseline-style answers |
 | `adversarial_report.py` | Quick refusal-phrase count for adversarial answers |
+| `compare_table.py` | Base vs Chat vs gold tables for the baseline and adversarial docs |
 | `bench_servers.py` | Speed test: llama.cpp server vs MLX server |
 | `build_site.py` | Build the local website (`site_*.py` files are its parts) |
 
