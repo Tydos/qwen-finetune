@@ -10,6 +10,21 @@ using Apple's MLX tools (`mlx-lm`).
 | [dataset.md](docs/dataset.md) | Training data (No Robots) and how to train on it |
 | [base-vs-chat.md](docs/base-vs-chat.md) | Raw Base model vs Chat model |
 | [baseline.md](docs/baseline.md) | Chat model answers before training, next to human answers |
+| [adversarial.md](docs/adversarial.md) | How the Base model handles harmful requests |
+
+All experiments in one place: **https://tydos.github.io/qwen-finetune/**
+(rebuilt on every push to `main`).
+
+To see every model answer, including the adversarial ones that are not
+public, build the local website and open it in a browser:
+
+```
+uv run python scripts/build_site.py
+open site/index.html
+```
+
+It reads the write-ups in `docs/` and the answers in `results/`. The
+`site/` folder itself is not saved in git.
 
 ## What you need
 
