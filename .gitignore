@@ -5,3 +5,4 @@ fused/
 *.safetensors
 *.gguf
 .DS_Store
+data/no_robots/
