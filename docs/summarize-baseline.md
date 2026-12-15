@@ -39,8 +39,12 @@ It also listed statements the text does not support, then picked a winner.
   When 30 random prompts were judged again with A and B swapped, 26 kept
   the same winner. All 4 that changed had been Base wins: 4 of the 9 Base
   wins flipped, and none of the 21 human wins did. So Base's wins are
-  often close calls. A later change in win rate needs to be bigger than
-  this noise, roughly 5 to 10 points.
+  often close calls.
+- **How big a change counts.** By chance alone, a win rate can move by
+  about +/-5 points on all 420 prompts, +/-10 on 86 and +/-20 on 24 (95%
+  range). After training, compare only on the 86 prompts the model never
+  trained on: test 24 + valid 50 + too long 12. Base won 34 of those 86
+  here. Valid is only used to watch the loss, not to train.
 
 **Rule-based scores** (a script, no judgment). Each rule runs on both
 answers so they can be compared.

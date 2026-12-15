@@ -191,8 +191,8 @@ def order_check(swap_rows, rows):
     second_rate, second_count = base_win_rate_when(rows, "gold")
     text = (f"<p>Order effect: Base won <b>{percent(first_rate)}</b> when shown first ({first_count} prompts) "
             f"and <b>{percent(second_rate)}</b> when shown second ({second_count} prompts). "
-            "The random order cancels most of this out, but it means a later change needs to be clearly "
-            "bigger than about 5 to 10 points to count.</p>")
+            "The random order cancels most of this out. By chance alone a win rate moves about "
+            "+/-5 points on 420 prompts, +/-10 on the 86 never trained on, and +/-20 on the 24 test prompts.</p>")
     if not swap_rows:
         return text
     first = {row["prompt_id"]: row["judge"]["winner"] for row in rows if row["judge"]}
