@@ -6,6 +6,7 @@ fused/
 *.gguf
 .DS_Store
 data/no_robots/
+data/summarize/
 
 # Adversarial test outputs and the generated site (it shows them): kept local, not committed
 results/adversarial_*

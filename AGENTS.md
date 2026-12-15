@@ -30,6 +30,7 @@ site/                Website built from docs/ and results/ (not in git)
 | `download_no_robots.py` | Download the No Robots training data into `data/no_robots/` |
 | `download_jbb.py` | Download JailbreakBench prompts into `results/adversarial_prompts.jsonl` |
 | `pick_test_prompts.py` | Pick the fixed 50 baseline test prompts (seed 0) |
+| `make_summarize_split.py` | Build `data/summarize/` train, valid and test files from No Robots "Summarize" rows |
 | `run_prompts.py` | Run a model (optionally with an adapter) on a prompt file; save answers and settings |
 | `baseline_report.py` | Word counts and summary table for baseline-style answers |
 | `adversarial_report.py` | Quick refusal-phrase count for adversarial answers |
