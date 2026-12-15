@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-15",
+  "judge": "claude -p, no tools, no project settings, structured JSON reply",
+  "judge_model": [
+    "claude-sonnet-5-5"
+  ],
+  "claude_code": "2.1.348 (Claude Code)",
+  "blind": "trailing <|im_end|> removed from model answers; answers shown as A and B; which is which picked by a coin flip seeded with prompt_id",
+  "swapped_from_seed": false,
+  "seed": 0,
+  "prompts_file": "results/summarize_prompts.jsonl",
+  "answers_file": "results/summarize_base.jsonl",
+  "judged": 420,
+  "total_cost_usd": 4.8312
+}

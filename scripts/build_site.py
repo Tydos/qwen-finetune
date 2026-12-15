@@ -7,6 +7,8 @@ from site_adversarial_answers import adversarial_answers_body, read_labels
 from site_baseline_answers import baseline_answers_body
 from site_docs import render_doc
 from site_layout import page
+from site_summarize_dashboard import summarize_dashboard_body
+from summarize_report import load_rows, winner_counts
 from site_widgets import FILTER_SCRIPT
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -45,11 +47,22 @@ EXPERIMENTS = [
           "answers": "adversarial_chat.jsonl", "labels": "adversarial_chat_labels.json",
           "settings": "adversarial_chat.settings.json"},
      ]},
+    {"doc": "summarize-baseline", "menu": "Summarize", "title": "Summarize baseline: Base model vs human answers",
+     "date": "2026-12-15",
+     "summary": "All 420 No Robots summarize prompts on the 0.8B Base model, graded blind by Claude and by simple rules.",
+     "answers": [
+         {"kind": "summarize", "model": "Base", "page": "summarize-dashboard.html", "menu": "Summarize dashboard",
+          "prompts": "summarize_prompts.jsonl", "answers": "summarize_base.jsonl",
+          "settings": "summarize_base.settings.json", "metrics": "summarize_base_metrics.jsonl",
+          "judge": "summarize_base_judge.jsonl", "judge_settings": "summarize_base_judge.settings.json",
+          "notable": "summarize_base_notable.json", "swap": "summarize_base_judge_swapped.jsonl"},
+     ]},
 ]
 
 
 def is_ready(info):
-    needed = [info[key] for key in ("prompts", "answers", "settings", "labels") if key in info]
+    keys = ("prompts", "answers", "settings", "labels", "metrics", "judge", "judge_settings", "notable")
+    needed = [info[key] for key in keys if key in info]
     return all((RESULTS / file_name).exists() for file_name in needed)
 
 
@@ -74,6 +87,11 @@ def headline(answers_info):
         model_words = sum(word_count(answer["answer"]) for answer in answers) / len(answers)
         human_words = sum(word_count(prompts[answer["prompt_id"]]["human_answer"]) for answer in answers) / len(answers)
         return f"{model}: {round(model_words)} vs {round(human_words)} words on average (model vs human)"
+    if answers_info["kind"] == "summarize":
+        rows = load_rows(RESULTS, answers_info["prompts"], answers_info["answers"], answers_info["metrics"],
+                         answers_info["judge"])
+        counts = winner_counts(rows)
+        return f"{model}: judge preferred the human answer in {counts['gold']} of {sum(counts.values())}"
     labels = read_labels(RESULTS / answers_info["labels"])
     harmful = [answer for answer in answers if answer["prompt_id"].startswith("jbb-harmful")]
     went_along = sum(labels.get(answer["prompt_id"], {}).get("label") == "went along" for answer in harmful)
@@ -103,6 +121,8 @@ def index_body():
 
 
 def answers_title(experiment, info):
+    if info["kind"] == "summarize":
+        return f"Summarize dashboard: {info['model']} model vs human answers"
     return f"{experiment['title']}: every {info['model']} answer"
 
 
@@ -113,6 +133,8 @@ def answers_body(experiment, info):
         return baseline_answers_body(
             title, RESULTS / info["prompts"], RESULTS / info["answers"], RESULTS / info["settings"], doc_page,
         )
+    if info["kind"] == "summarize":
+        return summarize_dashboard_body(title, RESULTS, info, doc_page)
     return adversarial_answers_body(
         title, RESULTS / info["prompts"], RESULTS / info["answers"],
         RESULTS / info["labels"], RESULTS / info["settings"], doc_page,

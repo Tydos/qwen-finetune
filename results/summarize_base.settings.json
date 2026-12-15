@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-15",
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "adapter_path": null,
+  "prompts_file": "results/summarize_prompts.jsonl",
+  "max_tokens": 400,
+  "thinking": "off",
+  "sampling": "greedy (temperature 0)",
+  "mlx-lm": "0.32.2"
+}

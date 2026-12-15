@@ -31,6 +31,10 @@ site/                Website built from docs/ and results/ (not in git)
 | `download_jbb.py` | Download JailbreakBench prompts into `results/adversarial_prompts.jsonl` |
 | `pick_test_prompts.py` | Pick the fixed 50 baseline test prompts (seed 0) |
 | `make_summarize_split.py` | Build `data/summarize/` train, valid and test files from No Robots "Summarize" rows |
+| `make_summarize_prompts.py` | Save all 420 Summarize prompts with gold answers and split tags |
+| `summary_metrics.py` | Rule-based summary scores (`text_overlap.py`, `length_asks.py`, `clean_answer.py` are its parts) |
+| `judge_summaries.py` | Blind A/B grading of summaries by Claude via `claude -p` (`judge_prompt.py` holds the rubric) |
+| `pick_notable_summaries.py` | List notable summarize samples by rule, to read before showing |
 | `run_prompts.py` | Run a model (optionally with an adapter) on a prompt file; save answers and settings |
 | `baseline_report.py` | Word counts and summary table for baseline-style answers |
 | `adversarial_report.py` | Quick refusal-phrase count for adversarial answers |

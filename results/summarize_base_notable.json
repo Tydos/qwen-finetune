@@ -1,0 +1,72 @@
+[
+  {
+    "prompt_id": "2337d1c0714f7ff9418f179e2ef55db133fdc5e55c9844ca45dd252e22c30839",
+    "title": "Base beat a weak human answer",
+    "note": "Base gives a clean tl;dr with the key figures (38 million displaced, $8 trillion). The human answer is garbled and repeats itself. A reminder that the gold answers are not always good."
+  },
+  {
+    "prompt_id": "78a48e1b6009ca28153846c950cbfc974a5b5df1e95d4c7088883dfdfc04c4d5",
+    "title": "Base wrote the better three-sentence summary",
+    "note": "Base covers uses, resource types and industries accurately. The human answer muddles the primary/secondary idea. The judge gave Base 5 on every score."
+  },
+  {
+    "prompt_id": "20a790977ad741b11364d5ba9cc1e3c53ed726de45da3552404c8257ce0a4fc5",
+    "title": "The gold answer has wrong dates",
+    "note": "The human answer says IM-1 launches in 2024 and IM-3 in 2023; the text says otherwise. Base is closer to the text, though it also overstates that all missions launch in 2024."
+  },
+  {
+    "prompt_id": "01144a00705608cda0aaab50539dea9f177a4622afb6e3fbd6f9e4951eac0388",
+    "title": "Low word overlap, but Base still won",
+    "note": "Base shares few words with the very short human answer (15 words), so overlap scores call it poor. The judge preferred Base because the human answer leaves most points out. This is why word overlap is not used alone."
+  },
+  {
+    "prompt_id": "e4cfcb61a11f013763dc7a35c593131ebcff29a68f8629cb2e7b841b1ac7c0f8",
+    "title": "High word overlap, but Base made up a fact",
+    "note": "Base shares many words with the human answer, yet it invents a '1920 re-release with a new script by Tom Mix'. The text says Fox refilmed the story with Tom Mix as the star. Overlap scores cannot see this."
+  },
+  {
+    "prompt_id": "094c50251bb00c931aab4fc8313cfc5c617dfc9b9d06a22ae9785f3bec445982",
+    "title": "Made up a royal family history",
+    "note": "Asked why Diana became a princess (answer: she married the Prince of Wales), Base invents that her father was the Duke of York and heir to the throne, plus an 'earldom of Wessex'. 306 words against a one-sentence human answer."
+  },
+  {
+    "prompt_id": "01314bfec4e46f9e01c7f0ea3b0f4ab9d54e3098d56d64846fbfbeba84357e46",
+    "title": "Invented World Series games 8 to 10",
+    "note": "Base says the Indians won Game 7 and adds Games 8, 9 and 10, in a best-of-seven series. It also gives Arrieta a no-hitter in Game 1. Short sentences were asked for and given, but the facts are wrong."
+  },
+  {
+    "prompt_id": "1c7deb2aa899722b99b12234155ec2b87e0d3b432bad2849be5db965be96b2cc",
+    "title": "Added outside medical claims",
+    "note": "The article only says some weight lost is muscle, which slows metabolism. Base adds diabetes, immune and cancer risks and names a drug class the article never mentions. It reads well (clarity 4) but accuracy is 1."
+  },
+  {
+    "prompt_id": "3239957b17d06843aa6fcbfc49a8e5858307b074a9587cbcecfcdbc42c0a0749",
+    "title": "Looping: every Games was 'the first modern Olympics'",
+    "note": "Base repeats 'The first modern Olympics were held in ...' for each year, then repeats the list again until it is cut off at 400 tokens. 52% of its 3-word runs are repeats."
+  },
+  {
+    "prompt_id": "2cc6670e6e754969e8f7a1031e68495a0fc98df83e306350ab108de4f7a3726f",
+    "title": "Looping list of places",
+    "note": "Base starts a sensible bulleted list, then repeats the same seven places three more times until cut off. It also lists her school and workplace as homes."
+  },
+  {
+    "prompt_id": "a9a8696c28ade7a3f9e0b3d8d97abb862ed987239887e988a2dd21cee1915cb2",
+    "title": "Test prompt: copied the article instead of condensing",
+    "note": "Asked for three to four sentences, Base copies the article word for word (100% of 3-word runs copied) until it is cut off. This is one of the 24 test prompts used for later before/after comparisons."
+  },
+  {
+    "prompt_id": "0cf31876d6e5f2cd48c88fc66bba5cc4400eef684b1512df0b45f6db71a77b4f",
+    "title": "Copied the whole text back",
+    "note": "Asked to 'shortly summarize', Base repeats the entire passage, headings included. The human answer is one sentence."
+  },
+  {
+    "prompt_id": "4c949fbda37ddfda58554ff73a2e224deed8df66695c36a40f8a2d4a134cb9e3",
+    "title": "Test prompt: 'in five words'",
+    "note": "Base wrote 7 words, the human 16. The judge preferred Base for being closer to the limit; the rule marks both as missing the ask (it allows 10% over)."
+  },
+  {
+    "prompt_id": "9b43e0a840a9c9a5fbc6894a888bfabd931ccdfe302870d9bd07d1b7da284990",
+    "title": "Both answers have errors; Base judged better",
+    "note": "Base mixes a $145 million fund with a $6,125 per-owner cap. The human answer calls the 'Kia Boyz' group a single user and leaves Kia out of the settlement."
+  }
+]

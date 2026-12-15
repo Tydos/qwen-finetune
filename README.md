@@ -11,6 +11,7 @@ using Apple's MLX tools (`mlx-lm`).
 | [base-vs-chat.md](docs/base-vs-chat.md) | Raw Base model vs Chat model |
 | [baseline.md](docs/baseline.md) | Base and Chat model answers before training, next to human answers |
 | [adversarial.md](docs/adversarial.md) | How the Base and Chat models handle harmful requests |
+| [summarize-baseline.md](docs/summarize-baseline.md) | Base model on all 420 summarize prompts, judged by Claude and simple rules |
 
 All experiments in one place: **https://tydos.github.io/qwen-finetune/**
 (rebuilt on every push to `main`).
