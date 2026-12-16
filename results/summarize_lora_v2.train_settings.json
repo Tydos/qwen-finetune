@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "config_file": "configs/summarize_lora_v2.yaml",
+  "config": {
+    "model": "Qwen/Qwen3.5-0.8B-Base",
+    "data": "data/summarize",
+    "adapter_path": "adapters/summarize_lora_v2",
+    "train": true,
+    "fine_tune_type": "lora",
+    "mask_prompt": true,
+    "num_layers": -1,
+    "lora_parameters": {
+      "rank": 8,
+      "scale": 20.0,
+      "dropout": 0.0
+    },
+    "iters": 800,
+    "batch_size": 1,
+    "grad_accumulation_steps": 4,
+    "grad_checkpoint": true,
+    "learning_rate": 1e-05,
+    "optimizer": "adam",
+    "max_seq_length": 2048,
+    "seed": 0,
+    "steps_per_report": 40,
+    "steps_per_eval": 100,
+    "val_batches": -1,
+    "save_every": 100
+  },
+  "mlx-lm": "0.32.2"
+}

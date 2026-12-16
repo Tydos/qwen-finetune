@@ -11,3 +11,6 @@ data/summarize/
 # Adversarial test outputs and the generated site (it shows them): kept local, not committed
 results/adversarial_*
 site/
+
+# MLflow tracking data (local only)
+mlflow/

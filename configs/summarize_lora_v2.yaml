@@ -1,0 +1,32 @@
+# LoRA settings for teaching Qwen3.5-0.8B-Base to summarize (v1 with 1-example batches so it fits in memory).
+
+# Model and data
+model: Qwen/Qwen3.5-0.8B-Base
+data: data/summarize
+adapter_path: adapters/summarize_lora_v2
+
+# What to train
+train: true
+fine_tune_type: lora
+mask_prompt: true
+num_layers: -1
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.0
+
+# How long and how fast (steps count single examples; 4 examples make one update, so 800 steps = 200 updates)
+iters: 800
+batch_size: 1
+grad_accumulation_steps: 4
+grad_checkpoint: true
+learning_rate: 1.0e-5
+optimizer: adam
+max_seq_length: 2048
+seed: 0
+
+# Checks and saves along the way (every 10, 25 and 25 updates, as in v1)
+steps_per_report: 40
+steps_per_eval: 100
+val_batches: -1
+save_every: 100

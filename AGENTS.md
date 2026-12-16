@@ -19,6 +19,10 @@ docs/                One short write-up per experiment (markdown)
 results/             Raw outputs: prompts, answers, settings, labels (JSON / JSONL)
 data/                Downloaded datasets (not in git)
 scripts/             Small Python scripts, one job each
+configs/             Training settings, one YAML file per run
+adapters/            Trained LoRA adapters (not in git)
+mlflow/              MLflow server data: training curves and saved adapters (not in git)
+colab/               Notebooks to run on a Google Colab GPU (PyTorch, not MLX)
 site/                Website built from docs/ and results/ (not in git)
 .github/workflows/   pages.yml: builds the site on GitHub and publishes it to Pages
 ```
@@ -35,6 +39,8 @@ site/                Website built from docs/ and results/ (not in git)
 | `summary_metrics.py` | Rule-based summary scores (`text_overlap.py`, `length_asks.py`, `clean_answer.py` are its parts) |
 | `judge_summaries.py` | Blind A/B grading of summaries by Claude via `claude -p` (`judge_prompt.py` holds the rubric) |
 | `pick_notable_summaries.py` | List notable summarize samples by rule, to read before showing |
+| `train_lora.py` | Train a LoRA adapter from a `configs/*.yaml` file; save its log and settings to `results/`. Needs the MLflow server running first (see below) |
+| `lora_with_mlflow.py` | Run mlx-lm training with MLflow reporting turned on (`mlflow_callback.py` sends the numbers) |
 | `run_prompts.py` | Run a model (optionally with an adapter) on a prompt file; save answers and settings |
 | `baseline_report.py` | Word counts and summary table for baseline-style answers |
 | `adversarial_report.py` | Quick refusal-phrase count for adversarial answers |
@@ -51,6 +57,9 @@ Each run leaves three kinds of files in `results/`:
 - `<name>.jsonl`: one answer per line (`answer`, `answer_tokens`,
   `finish_reason`, `prompt_id`, `category`)
 - `<name>.settings.json`: model, adapter, token limit, sampling, versions
+
+A training run (`train_lora.py`) leaves `<name>.train_settings.json` and
+`<name>.train_log.txt`, where `<name>` is the config file's name.
 
 Hand labels, when used, go in `<name>_labels.json`, keyed by `prompt_id`.
 The JSON files are the reference copy. Docs and the site are only views.
@@ -74,6 +83,17 @@ The JSON files are the reference copy. Docs and the site are only views.
 
 Memory: when `lma` (llama-server) is running it holds about 7 GB. Stop it
 before training bigger models.
+
+Training curves: start the MLflow server before `train_lora.py`, then
+open http://127.0.0.1:5001 (port 5000 is taken by macOS AirPlay):
+
+```
+uv run mlflow server --backend-store-uri sqlite:///mlflow/mlflow.db \
+  --artifacts-destination ./mlflow/artifacts --host 127.0.0.1 --port 5001
+```
+
+In MLflow, the step axis counts single examples; `weight_updates` shows
+how many times the model was actually changed.
 
 ## How an experiment is written up
 
