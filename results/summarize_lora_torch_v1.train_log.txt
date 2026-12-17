@@ -1,0 +1,32 @@
+Trainable parameters: 5,411,328 (mlx-lm had 5,411,328)
+334 training examples, 50 check examples
+iter    0  examples     0  check loss 1.731  (5.7s)
+iter   10  examples    40  updates   10  train loss 1.697  172 tok/s  memory 9.0 GB  0.4 min
+iter   20  examples    80  updates   20  train loss 1.529  172 tok/s  memory 12.1 GB  2.8 min
+iter   25  examples   100  check loss 1.517  (6.5s)
+iter   30  examples   120  updates   30  train loss 1.634  158 tok/s  memory 16.3 GB  3.3 min
+iter   40  examples   160  updates   40  train loss 1.630  164 tok/s  memory 17.0 GB  3.7 min
+iter   50  examples   200  updates   50  train loss 1.628  137 tok/s  memory 18.9 GB  4.0 min
+iter   50  examples   200  check loss 1.515  (8.1s)
+iter   60  examples   240  updates   60  train loss 1.535  173 tok/s  memory 18.9 GB  4.5 min
+iter   70  examples   280  updates   70  train loss 1.537  180 tok/s  memory 18.9 GB  4.7 min
+iter   75  examples   300  check loss 1.502  (6.5s)
+iter   80  examples   320  updates   80  train loss 1.597  154 tok/s  memory 18.9 GB  5.1 min
+iter   90  examples   360  updates   90  train loss 1.477  172 tok/s  memory 18.9 GB  5.5 min
+iter  100  examples   400  updates  100  train loss 1.517  148 tok/s  memory 18.9 GB  5.8 min
+iter  100  examples   400  check loss 1.509  (6.6s)
+iter  110  examples   440  updates  110  train loss 1.308  176 tok/s  memory 18.9 GB  6.3 min
+iter  120  examples   480  updates  120  train loss 1.247  178 tok/s  memory 18.9 GB  6.5 min
+iter  125  examples   500  check loss 1.526  (6.8s)
+iter  130  examples   520  updates  130  train loss 1.352  172 tok/s  memory 18.9 GB  6.9 min
+iter  140  examples   560  updates  140  train loss 1.202  188 tok/s  memory 18.9 GB  7.2 min
+iter  150  examples   600  updates  150  train loss 1.396  195 tok/s  memory 18.9 GB  7.5 min
+iter  150  examples   600  check loss 1.530  (6.2s)
+iter  160  examples   640  updates  160  train loss 1.302  179 tok/s  memory 18.9 GB  7.9 min
+iter  170  examples   680  updates  170  train loss 1.110  189 tok/s  memory 18.9 GB  8.2 min
+iter  175  examples   700  check loss 1.545  (6.1s)
+iter  180  examples   720  updates  180  train loss 1.324  181 tok/s  memory 18.9 GB  8.6 min
+iter  190  examples   760  updates  190  train loss 1.243  174 tok/s  memory 18.9 GB  8.9 min
+iter  200  examples   800  updates  200  train loss 1.035  153 tok/s  memory 19.6 GB  9.3 min
+iter  200  examples   800  check loss 1.587  (7.1s)
+Done in 9.4 minutes

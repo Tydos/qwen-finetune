@@ -23,6 +23,7 @@ configs/             Training settings, one YAML file per run
 adapters/            Trained LoRA adapters (not in git)
 mlflow/              MLflow server data: training curves and saved adapters (not in git)
 colab/               Notebooks to run on a Google Colab GPU (PyTorch, not MLX)
+torch_lora/          PyTorch LoRA training on the Mac GPU, with its own environment (see its README)
 site/                Website built from docs/ and results/ (not in git)
 .github/workflows/   pages.yml: builds the site on GitHub and publishes it to Pages
 ```

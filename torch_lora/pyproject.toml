@@ -1,0 +1,14 @@
+# Separate environment for PyTorch LoRA training, so the main MLX environment stays unchanged.
+[project]
+name = "qwen-torch-lora"
+version = "0.1.0"
+description = "LoRA training for Qwen3.5 with PyTorch on the Mac GPU (MPS)"
+requires-python = ">=3.13"
+dependencies = [
+    "mlflow>=3.18.1",
+    "peft>=0.22.0",
+    "pyyaml>=6.0",
+    "safetensors>=0.5.0",
+    "torch>=2.15.0",
+    "transformers==5.27.1",
+]

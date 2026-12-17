@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "config_file": "configs/summarize_lora_torch_v1.yaml",
+  "config": {
+    "model": "Qwen/Qwen3.5-0.8B-Base",
+    "data": "data/summarize",
+    "adapter_path": "adapters/summarize_lora_torch_v1",
+    "fine_tune_type": "lora",
+    "mask_prompt": true,
+    "num_layers": -1,
+    "lora_parameters": {
+      "rank": 8,
+      "scale": 20.0,
+      "dropout": 0.0
+    },
+    "iters": 200,
+    "batch_size": 4,
+    "grad_accumulation_steps": 1,
+    "grad_checkpoint": true,
+    "learning_rate": 1e-05,
+    "optimizer": "adam",
+    "max_seq_length": 2048,
+    "seed": 0,
+    "steps_per_report": 10,
+    "steps_per_eval": 25,
+    "save_every": 25,
+    "report_to": "mlflow"
+  },
+  "trainer": "pytorch on the Mac GPU (mps)",
+  "trainable_parameters": 5411328,
+  "torch": "2.15.0",
+  "transformers": "5.27.1",
+  "peft": "0.22.0",
+  "differences_from_mlx": [
+    "prompts end with thinking off, as in run_prompts.py; mlx-lm scored the closing think tokens as part of the summary",
+    "torch Adam with bias correction; mlx-lm Adam has none",
+    "different example order and adapter starting values",
+    "each update is one batch of 4 similar-length examples, as in v1; v2 mixed 4 single examples of any length"
+  ]
+}

@@ -57,6 +57,8 @@ EXPERIMENTS = [
           "judge": "summarize_base_judge.jsonl", "judge_settings": "summarize_base_judge.settings.json",
           "notable": "summarize_base_notable.json", "swap": "summarize_base_judge_swapped.jsonl"},
      ]},
+    {"doc": "methods", "menu": "Summarize training", "title": "Summarization fine-tuning on the Mac",
+     "date": "2026-12-16", "summary": "PyTorch finished 200 updates in 9.4 minutes. Validation loss was lowest at update 75."},
 ]
 
 
@@ -114,7 +116,7 @@ def index_body():
         )
     return (
         "<h1>Qwen fine-tuning experiments</h1>"
-        '<p class="muted">Everything tried so far, before any training. Built from docs/ and results/; '
+        '<p class="muted">Built from docs/ and results/; '
         "the JSON files in results/ are the reference copy.</p>"
         f'<div class="cards">{"".join(cards)}</div>'
     )
